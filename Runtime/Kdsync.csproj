@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <LangVersion>9.0</LangVersion>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>annotations</Nullable>
+
+    <PackageId>Kdsync</PackageId>
+    <Version>1.0.15</Version>
+    <Authors>iakud</Authors>
+    <Description>Kdsync library</Description>
+    <RepositoryUrl>https://github.com/iakud/kdsync-unity</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>kdsync</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <!-- 这个工程只用于在 Unity 之外做独立编译/测试，源码目录在 ../../Runtime 下 -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>Kdsync</AssemblyName>
+    <RootNamespace>Kdsync</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../Runtime/**/*.cs" />
+  </ItemGroup>
+</Project>
