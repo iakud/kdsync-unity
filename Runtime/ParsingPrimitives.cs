@@ -303,7 +303,7 @@ namespace Kdsync
                 return BitConverter.Int64BitsToDouble((long)ParseRawLittleEndian64(ref buffer, ref state));
             }
 
-            double result = BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(buffer.Slice(state.bufferPos, 8)));
+            double result = Unsafe.ReadUnaligned<double>(ref MemoryMarshal.GetReference(buffer.Slice(state.bufferPos, 8)));
             state.bufferPos += 8;
             return result;
         }
@@ -315,7 +315,7 @@ namespace Kdsync
                 return ParseFloatSlow(ref buffer, ref state);
             }
 
-            float result = BitConverter.Int32BitsToSingle(BinaryPrimitives.ReadInt32LittleEndian(buffer.Slice(state.bufferPos, 4)));
+            float result = Unsafe.ReadUnaligned<float>(ref MemoryMarshal.GetReference(buffer.Slice(state.bufferPos, 4)));
             state.bufferPos += 4;
             return result;
         }
@@ -334,7 +334,7 @@ namespace Kdsync
                 span.Reverse();
             }
 
-            return BitConverter.Int32BitsToSingle(BinaryPrimitives.ReadInt32LittleEndian(span));
+            return Unsafe.ReadUnaligned<float>(ref MemoryMarshal.GetReference(span));
         }
 
         public static byte[] ReadRawBytes(ref ReadOnlySpan<byte> buffer, ref ParserInternalState state, int size)
