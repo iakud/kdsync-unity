@@ -44,12 +44,8 @@ ScaffoldingReadMe.txt
 *~
 CodeCoverage/
 
-# src~ 是 Unity 会忽略的目录（存放独立的 .NET 工程），但 git 不会自动忽略，
-# 所以这里显式把它纳回版本控制，同时仍然排除它的编译产物。
-!src~/
-!src~/**
-src~/Kdsync/obj/
-src~/Kdsync/bin/
+# 拉取的外部仓库（build.sh 使用）
+/local/
 
 # MSBuild Binary and Structured Log
 *.binlog
